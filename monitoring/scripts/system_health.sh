@@ -61,3 +61,20 @@ echo ""
 echo "======================================"
 echo "   HEALTH CHECK COMPLETED"
 echo "======================================"
+
+LOG_DIR="monitoring/logs"
+LOG_FILE="$LOG_DIR/system_health.log"
+
+mkdir -p "$LOG_DIR"
+
+{
+    echo "Date: $(date)"
+    echo "CPU Usage: ${CPU_USAGE}%"
+    echo "Memory Usage: ${MEMORY_USAGE}%"
+    echo "Disk Usage: ${DISK_USAGE}%"
+    echo "Overall Status: $STATUS"
+    echo "--------------------------------------"
+} >> "$LOG_FILE"
+
+echo ""
+echo "Health check results saved to: $LOG_FILE"
