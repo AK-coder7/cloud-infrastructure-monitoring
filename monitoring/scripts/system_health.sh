@@ -2,89 +2,62 @@
 #!/bin/bash
 
 echo "======================================"
-echo "     LINUX SYSTEM HEALTH MONITOR V2"
+echo "   LINUX SYSTEM HEALTH MONITOR V2"
 echo "======================================"
 
-STATUS="HEALTHY"
-
-# 1. SYSTEM INFORMATION
 echo ""
 echo "1. SYSTEM INFORMATION"
 echo "Hostname: $(hostname)"
 echo "Date: $(date)"
-echo "Uptime: $(uptime -p)"
 
-# 2. CPU USAGE
 echo ""
-echo "2. CPU USAGE"
+echo "2. CPU UTILIZATION"
 
-read -r cpu user nice system idle iowait irq softirq steal guest guest_nice < /proc/stat
-
-IDLE1=$((idle + iowait))
-TOTAL1=$((user + nice + system + idle + iowait + irq + softirq + steal))
+read -r cpu user nice system idle iowait irq softirq steal rest < /proc/stat
+idle1=$((idle + iowait))
+total1=$((user + nice + system + idle + iowait + irq + softirq + steal))
 
 sleep 1
 
-read -r cpu user nice system idle iowait irq softirq steal guest guest_nice < /proc/stat
+read -r cpu user nice system idle iowait irq softirq steal rest < /proc/stat
+idle2=$((idle + iowait))
+total2=$((user + nice + system + idle + iowait + irq + softirq + steal))
 
-IDLE2=$((idle + iowait))
-TOTAL2=$((user + nice + system + idle + iowait + irq + softirq + steal))
+total_diff=$((total2 - total1))
+idle_diff=$((idle2 - idle1))
 
-CPU_USAGE=$(( (100 * ((TOTAL2 - TOTAL1) - (IDLE2 - IDLE1))) / (TOTAL2 - TOTAL1) ))
+if [ "$total_diff" -gt 0 ]; then
+    CPU_USAGE=$((100 * (total_diff - idle_diff) / total_diff))
+else
+    CPU_USAGE=0
+fi
 
 echo "CPU Usage: ${CPU_USAGE}%"
 
-if [ "$CPU_USAGE" -ge 80 ]; then
-    echo "WARNING: High CPU usage!"
-    STATUS="WARNING"
-else
-    echo "CPU Status: Normal"
-fi
-
-# 3. MEMORY USAGE
 echo ""
-echo "3. MEMORY USAGE"
+echo "3. MEMORY UTILIZATION"
 
-read MEM_TOTAL MEM_AVAILABLE < <(awk '/MemTotal/ {t=$2} /MemAvailable/ {a=$2} END {print t, a}' /proc/meminfo)
+MEMORY_USAGE=$(free | awk '/Mem:/ {printf "%.0f", ($3/$2)*100}')
+echo "Memory Usage: ${MEMORY_USAGE}%"
 
-MEM_USAGE=$(( (100 * (MEM_TOTAL - MEM_AVAILABLE)) / MEM_TOTAL ))
-
-echo "Memory Usage: ${MEM_USAGE}%"
-
-if [ "$MEM_USAGE" -ge 80 ]; then
-    echo "WARNING: High memory usage!"
-    STATUS="WARNING"
-else
-    echo "Memory Status: Normal"
-fi
-
-# 4. DISK USAGE
 echo ""
-echo "4. DISK USAGE"
+echo "4. DISK UTILIZATION"
 
 DISK_USAGE=$(df -P / | awk 'NR==2 {gsub("%","",$5); print $5}')
-
 echo "Disk Usage: ${DISK_USAGE}%"
 
-if [ "$DISK_USAGE" -ge 80 ]; then
-    echo "WARNING: High disk usage!"
+echo ""
+echo "5. SYSTEM STATUS"
+
+STATUS="HEALTHY"
+
+if [ "$CPU_USAGE" -ge 80 ] || [ "$MEMORY_USAGE" -ge 80 ] || [ "$DISK_USAGE" -ge 80 ]; then
     STATUS="WARNING"
-else
-    echo "Disk Status: Normal"
 fi
 
-# 5. OVERALL HEALTH
+echo "Overall Status: $STATUS"
+
 echo ""
 echo "======================================"
-echo "          OVERALL HEALTH"
-echo "======================================"
-
-if [ "$STATUS" = "WARNING" ]; then
-    echo "Status: WARNING"
-else
-    echo "Status: HEALTHY"
-fi
-
-echo "======================================"
-echo "       HEALTH CHECK COMPLETED"
+echo "   HEALTH CHECK COMPLETED"
 echo "======================================"
