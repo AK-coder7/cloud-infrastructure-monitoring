@@ -2,28 +2,92 @@
 
 ## Project Overview
 
-This project focuses on building and managing a cloud-based Linux infrastructure environment.
+This project demonstrates the deployment, monitoring, and troubleshooting of a Linux cloud server using AWS.
 
-The goal is to monitor server health, identify infrastructure issues, investigate incidents, and perform troubleshooting and recovery.
+It focuses on infrastructure health monitoring, automated logging, CloudWatch alerts, incident investigation, and service recovery.
 
 ## Objectives
 
-- Deploy and manage a Linux cloud server.
-- Understand cloud networking and security.
-- Monitor CPU, memory, disk, and service availability.
-- Configure infrastructure alerts.
-- Simulate and investigate infrastructure incidents.
-- Document troubleshooting and recovery procedures.
+- Deploy and manage an AWS EC2 Linux server.
+- Configure secure SSH access.
+- Monitor CPU, memory, and disk usage.
+- Automate system health monitoring using Bash and Cron.
+- Configure AWS CloudWatch metrics and alarms.
+- Simulate infrastructure incidents.
+- Investigate service failures using Linux logs.
+- Perform service recovery and document troubleshooting procedures.
 
-## Technologies
+## Technologies Used
 
-- AWS
-- Ubuntu Linux
-- Linux Networking
+- AWS EC2
 - AWS CloudWatch
-- Bash
+- Ubuntu Linux
+- Nginx
+- Bash Scripting
+- Cron
+- Linux Networking
 - Git and GitHub
+
+## Project Structure
+
+```text
+cloud-infrastructure-monitoring/
+├── monitoring/
+│   ├── scripts/
+│   │   └── system_health.sh
+│   └── logs/
+├── scripts/
+├── documentation/
+│   ├── incident-report.md
+│   └── nginx-troubleshooting-runbook.md
+├── screenshots/
+├── README.md
+└── .gitignore
+```
+
+## Completed Phases
+
+### Phase 1: Environment Setup
+- Configured Ubuntu WSL.
+- Installed and configured Git.
+- Created GitHub repository.
+
+### Phase 2: Linux System Monitoring
+- Developed a Bash system health monitoring script.
+- Monitored CPU, memory, and disk usage.
+
+### Phase 3: Automation
+- Configured automated health monitoring using Cron.
+- Implemented timestamped log generation.
+
+### Phase 4: AWS Infrastructure and Monitoring
+- Deployed an Ubuntu EC2 instance.
+- Configured secure SSH access.
+- Installed and configured CloudWatch Agent.
+- Created a CloudWatch memory usage alarm.
+
+### Phase 5: Incident Response
+- Installed and configured Nginx.
+- Simulated a web server outage.
+- Detected service unavailability.
+- Investigated service logs.
+- Restored the Nginx service.
+- Verified successful recovery using HTTP 200 OK.
+
+### Phase 6: Documentation
+- Created an incident report.
+- Created an Nginx troubleshooting runbook.
+- Updated project documentation.
+
+## Key Learning Outcomes
+
+- Linux server administration.
+- Cloud infrastructure monitoring.
+- Basic AWS operations.
+- Service troubleshooting and recovery.
+- Log analysis and incident documentation.
+- Git and GitHub version control.
 
 ## Project Status
 
-Phase 1: Local environment and Git setup.
+Core implementation and incident response completed. Documentation and final GitHub verification in progress.
