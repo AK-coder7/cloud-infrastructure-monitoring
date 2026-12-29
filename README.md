@@ -11,26 +11,31 @@ It combines Bash scripting, Linux administration, scheduled monitoring, AWS Clou
 ## Architecture
 
 ```text
-                 AWS Cloud
-                     |
-              Amazon EC2
-              Ubuntu Linux
-                     |
-        +------------+------------+
-        |            |            |
-     Bash Script   Cron Job     Nginx
-        |            |            |
-        +------ System Health ----+
-                     |
-              Health Check Logs
-                     |
-              CloudWatch Agent
-                     |
-              Amazon CloudWatch
-                     |
-               Memory Alarm
+                    AWS Cloud
+                        |
+                   Amazon EC2
+                   Ubuntu Linux
+                        |
+          +-------------+-------------+
+          |             |             |
+      Bash Script     Cron Job       Nginx
+          |             |             |
+          +------ System Health ------+
+                        |
+                 Health Check Logs
+                        |
+                 CloudWatch Agent
+                        |
+                 Amazon CloudWatch
+                        |
+              +---------+---------+
+              |                   |
+         Memory Metric       Disk Metric
+              |
+        Memory Alarm (>80%)
 
-       GitHub: Scripts and Documentation
+             GitHub Repository
+          Scripts and Documentation
 ```
 
 ## Technologies Used
@@ -72,6 +77,7 @@ It combines Bash scripting, Linux administration, scheduled monitoring, AWS Clou
 - Collected memory and disk utilization metrics.
 - Created a high-memory-usage CloudWatch alarm.
 - Configured an 80% memory threshold.
+- Verified the alarm in the OK state.
 
 ### Phase 5: Incident Response and Recovery
 - Installed and configured Nginx.
@@ -152,12 +158,19 @@ cloud-infrastructure-monitoring/
 
 ## Project Status
 
-Core implementation, AWS monitoring, incident simulation, and recovery documentation completed.
+Core implementation completed and verified.
 
-Final repository presentation and evidence collection in progress.
+- AWS EC2 infrastructure configured.
+- CPU, memory, and disk monitoring implemented.
+- CloudWatch memory and disk metrics verified.
+- Memory alarm created and verified in OK state.
+- Nginx incident simulation and recovery completed.
+- Documentation maintained in GitHub.
+
+Screenshots and final portfolio presentation are pending.
 
 ## Author
 
 Adithya K
 
-GitHub: https://github.com/AK-coder7
+GitHub: https://github.com/AK-coder7/cloud-infrastructure-monitoring
